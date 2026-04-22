@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Zadanie 25</title>
+  <style>
+    #kontener {
+      width: 50px;
+      height: 50px;
+      background: lightgray;
+      font-size: 12px;
+      text-align: center;
+      line-height: 50px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div id="kontener">Lipka Natalia</div>
+
+<p class="wyroznione">Radom</p>
+
+<input type="text" id="artykul">
+<div id="liczba"></div>
+
+<script>
+  function losowyKolor() {
+    const r = Math.floor(Math.random()*256);
+    const g = Math.floor(Math.random()*256);
+    const b = Math.floor(Math.random()*256);
+    this.style.backgroundColor = "rgb(" + r + "," + g + "," + b + ")";
+  }
+
+  function powieksz() {
+    this.style.fontSize = "24px";
+  }
+
+  function zmniejsz() {
+    this.style.fontSize = "12px";
+  }
+
+  function zmienTekst() {
+    this.textContent = "powiat radomski";
+  }
+
+  function pokazZawartosc() {
+    console.log(this.textContent);
+  }
+
+  function zmienSzerokosc(e) {
+    this.size = this.size + 1;
+    if (e.key >= "0" && e.key <= "9") {
+      document.getElementById("liczba").textContent += e.key;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const kontener = document.getElementById("kontener");
+    kontener.addEventListener("click", losowyKolor);
+    kontener.addEventListener("mouseenter", powieksz);
+    kontener.addEventListener("mouseleave", zmniejsz);
+
+    const p = document.querySelector(".wyroznione");
+    p.addEventListener("dblclick", zmienTekst);
+    p.addEventListener("mouseenter", pokazZawartosc);
+
+    const input = document.getElementById("artykul");
+    input.size = 10;
+    input.addEventListener("keydown", zmienSzerokosc);
+  });
+</script>
+
+</body>
+</html>
